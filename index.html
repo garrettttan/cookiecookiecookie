@@ -535,7 +535,9 @@
       });
 
       const sections = Object.keys(KINDS).map((k) => {
-        const items = shown.filter((e) => kindOf(e) === k);
+        const items = shown
+          .filter((e) => kindOf(e) === k)
+          .sort((a, b) => a.cookie.localeCompare(b.cookie, undefined, { sensitivity: "base", numeric: true }));
         if (!items.length) return null;
         const sec = document.createElement("section");
         sec.className = "section";
