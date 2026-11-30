@@ -97,21 +97,10 @@
       font-weight: 800;
       font-size: clamp(34px, 10vw, 48px);
       line-height: 1.02;
-      margin: 8px 0 10px;
+      margin: 8px 0 0;
       letter-spacing: -0.02em;
     }
     h1 .yr { color: var(--accent); }
-    .count {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--green-soft);
-      color: var(--green);
-      font-weight: 600;
-      font-size: 15px;
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
 
     /* Tools */
     .tools { margin: 14px 0 6px; display: grid; gap: 10px; }
@@ -384,7 +373,6 @@
     <header>
       <div class="sprinkles" aria-hidden="true">✦ ❄ ✦ ❄ ✦</div>
       <h1>Cookie Exchange <span class="yr">2026</span></h1>
-      <span class="count" id="count" aria-live="polite">🍪 Loading…</span>
     </header>
 
     <section class="tools" aria-label="Search and filter">
@@ -476,9 +464,9 @@
     ];
 
     const KINDS = {
-      cookie: { emoji: "🍪", one: "cookie", many: "cookies", section: "Cookies", label: "Your cookie", ph: "e.g. Brown butter snickerdoodles" },
-      drink:  { emoji: "🥤", one: "drink",  many: "drinks",  section: "Drinks",  label: "Your drink",  ph: "e.g. Mulled wine" },
-      other:  { emoji: "🎁", one: "other",  many: "other",   section: "Other",   label: "What you're bringing", ph: "e.g. Cheese plate" },
+      cookie: { emoji: "🍪", section: "Cookies", label: "Your cookie", ph: "e.g. Brown butter snickerdoodles" },
+      drink:  { emoji: "🥤", section: "Drinks",  label: "Your drink",  ph: "e.g. Mulled wine" },
+      other:  { emoji: "🎁", section: "Other",   label: "What you're bringing", ph: "e.g. Cheese plate" },
     };
     const kindOf = (e) => (KINDS[e.kind] ? e.kind : "cookie");
 
@@ -500,7 +488,6 @@
         if (!entries.length) {
           $("status").hidden = false;
           $("status").innerHTML = '<span class="big">😬</span>Couldn\'t load the list. Pull down to refresh or try again in a moment.';
-          $("count").textContent = "🍪 Offline";
         }
         return;
       }
@@ -528,11 +515,6 @@
 
     function render() {
       const n = entries.length;
-      const counts = Object.keys(KINDS)
-        .map((k) => [k, entries.filter((e) => kindOf(e) === k).length])
-        .filter(([, c]) => c > 0)
-        .map(([k, c]) => `${KINDS[k].emoji} ${c} ${c === 1 ? KINDS[k].one : KINDS[k].many}`);
-      $("count").textContent = n === 0 ? "🍪 No cookies yet" : counts.join(" · ");
 
       const q = norm($("q").value);
       const shown = entries.filter((e) => {
